@@ -1,0 +1,22 @@
+[
+  {"question": "How many bytes long is the safetensors header length prefix?", "expected_source": "safetensors-guide.pdf", "keywords": ["8-byte"]},
+  {"question": "Which FP8 variants does safetensors support?", "expected_source": "safetensors-guide.pdf", "keywords": ["E4M3", "E5M2"]},
+  {"question": "Why is safetensors safer than pickle format files?", "expected_source": "safetensors-guide.pdf", "keywords": ["never executes code", "safe"]},
+  {"question": "How are large safetensors models split for storage?", "expected_source": "safetensors-guide.pdf", "keywords": ["sharded", "shard"]},
+  {"question": "What tensor statistics are useful sanity checks after training?", "expected_source": "safetensors-guide.pdf", "keywords": ["mean", "NaN"]},
+  {"question": "Is tensor data padded between tensors in safetensors?", "expected_source": "safetensors-guide.pdf", "keywords": ["no padding"]},
+  {"question": "In which order is safetensors tensor data stored?", "expected_source": "safetensors-guide.pdf", "keywords": ["row-major"]},
+  {"question": "What does the safetensors JSON header map each tensor name to?", "expected_source": "safetensors-guide.pdf", "keywords": ["dtype", "shape"]},
+  {"question": "What runtime is GGUF designed for and what does it store?", "expected_source": "gguf-guide.pdf", "keywords": ["llama.cpp", "metadata"]},
+  {"question": "What typed values can GGUF metadata keys hold?", "expected_source": "gguf-guide.pdf", "keywords": ["strings", "arrays"]},
+  {"question": "Name two common K-quant quantization types in GGUF.", "expected_source": "gguf-guide.pdf", "keywords": ["Q4_K_M", "Q8_0"]},
+  {"question": "Is requantizing a GGUF model to fewer bits reversible?", "expected_source": "gguf-guide.pdf", "keywords": ["lossy", "cannot be undone"]},
+  {"question": "How does K-quant quantization preserve accuracy?", "expected_source": "gguf-guide.pdf", "keywords": ["super-blocks", "scales"]},
+  {"question": "What should you do after editing a GGUF file before trusting it?", "expected_source": "gguf-guide.pdf", "keywords": ["validate", "runner"]},
+  {"question": "Why can a GGUF model larger than free RAM still run?", "expected_source": "gguf-guide.pdf", "keywords": ["memory-mapped", "page"]},
+  {"question": "What quantization type example uses 8-bit weights in GGUF?", "expected_source": "gguf-guide.pdf", "keywords": ["Q8_0"]},
+  {"question": "What metadata describes GGUF architecture and context length?", "expected_source": "gguf-guide.pdf", "keywords": ["architecture", "context length"]},
+  {"question": "How are individual tensors edited in GGUF tools?", "expected_source": "gguf-guide.pdf", "keywords": ["scale", "zero"]},
+  {"question": "What is the risk of a structurally valid but damaged GGUF file?", "expected_source": "gguf-guide.pdf", "keywords": ["nonsense output"]},
+  {"question": "Which format executes no code on load and is default on Hugging Face Hub?", "expected_source": "safetensors-guide.pdf", "keywords": ["safetensors", "Hugging Face"]}
+]

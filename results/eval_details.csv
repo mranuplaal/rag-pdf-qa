@@ -1,0 +1,21 @@
+question,expected_source,top1_source,top1_correct,source_in_topk,keywords_hit,keywords
+How many bytes long is the safetensors header length prefix?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,8-byte
+Which FP8 variants does safetensors support?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,E4M3;E5M2
+Why is safetensors safer than pickle format files?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,never executes code;safe
+How are large safetensors models split for storage?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,sharded;shard
+What tensor statistics are useful sanity checks after training?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,mean;NaN
+Is tensor data padded between tensors in safetensors?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,no padding
+In which order is safetensors tensor data stored?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,row-major
+What does the safetensors JSON header map each tensor name to?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,dtype;shape
+What runtime is GGUF designed for and what does it store?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,llama.cpp;metadata
+What typed values can GGUF metadata keys hold?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,strings;arrays
+Name two common K-quant quantization types in GGUF.,gguf-guide.pdf,gguf-guide.pdf,True,True,True,Q4_K_M;Q8_0
+Is requantizing a GGUF model to fewer bits reversible?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,lossy;cannot be undone
+How does K-quant quantization preserve accuracy?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,super-blocks;scales
+What should you do after editing a GGUF file before trusting it?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,validate;runner
+Why can a GGUF model larger than free RAM still run?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,memory-mapped;page
+What quantization type example uses 8-bit weights in GGUF?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,Q8_0
+What metadata describes GGUF architecture and context length?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,architecture;context length
+How are individual tensors edited in GGUF tools?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,scale;zero
+What is the risk of a structurally valid but damaged GGUF file?,gguf-guide.pdf,gguf-guide.pdf,True,True,True,nonsense output
+Which format executes no code on load and is default on Hugging Face Hub?,safetensors-guide.pdf,safetensors-guide.pdf,True,True,True,safetensors;Hugging Face

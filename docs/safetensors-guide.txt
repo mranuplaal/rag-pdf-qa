@@ -1,0 +1,27 @@
+Safetensors Format Guide
+
+Safetensors is a binary format for storing machine learning model weights,
+maintained by Hugging Face. A safetensors file starts with an 8-byte
+little-endian unsigned integer that gives the length of a JSON header.
+The header is padded with spaces to an 8-byte alignment boundary and maps
+every tensor name to its dtype, shape, and the byte offsets of its data
+relative to the end of the header.
+
+Supported dtypes include F64, F32, F16, BF16, and the FP8 variants E4M3
+and E5M2, plus integer types I64 down to U8 and BOOL. Tensor data is stored
+in row-major order with no padding between tensors.
+
+Unlike pickle-based formats, safetensors never executes code when a file is
+loaded: there are no arbitrary objects, only a header and raw tensor bytes.
+This makes safetensors files safe to download and inspect from untrusted
+sources, which is why it is the default weight format on the Hugging Face Hub.
+
+Large models are commonly split into sharded safetensors files. A JSON index
+file records which shard contains each tensor, so loading a sharded model
+reads only the shards it needs.
+
+Because the header is plain JSON, tools can list tensor names, shapes, and
+dtypes without reading the weight data at all. Per-tensor statistics such as
+mean, standard deviation, minimum, maximum, and counts of NaN or infinite
+values are useful sanity checks after training or conversion, and unusual
+values often indicate a corrupted checkpoint or a bad quantization step.

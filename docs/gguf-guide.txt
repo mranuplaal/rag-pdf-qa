@@ -1,0 +1,31 @@
+GGUF Format Guide
+
+GGUF is a binary file format used by llama.cpp and related runtimes to store
+large language model weights together with their full metadata, so a model
+can run without PyTorch or a separate tokenizer file.
+
+A GGUF file begins with a magic value, a version number, a tensor count, and
+a metadata key-value count. Metadata values are typed: strings, numbers,
+booleans, and arrays. Common keys describe the architecture name, the context
+length, the embedding dimension, and the vocabulary size.
+
+Each tensor entry records its name, its dimensions, its quantization type,
+and its offset in the file. Weights in GGUF are usually quantized, for
+example to Q8_0, Q4_K_M, or newer block types, which reduces file size and
+memory use at a small cost in output quality.
+
+Quantization stores groups of weights together with a scale factor. K-quant
+types use super-blocks with sub-block scales, which preserve accuracy better
+than uniform quantization at the same bit width. Requantizing a model to a
+lower bit width is lossy and cannot be undone, so editing tools keep the
+original file untouched and write a new file.
+
+Tools that edit GGUF files can scale or zero individual tensors, rename
+tensors, change metadata, and convert tensors between quantization types.
+After any edit, the edited file should be validated with the target runner,
+because a structurally valid file can still produce nonsense output if a
+critical tensor was damaged.
+
+GGUF files are designed for CPU inference first: memory-mapped loading lets
+the operating system page weights in from disk, so a quantized model larger
+than free RAM can still run, just more slowly.
